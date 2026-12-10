@@ -1,0 +1,23 @@
+{
+  "platform": "NEXORA",
+  "tagline": "One Platform. Every Service. Zero Hassle.",
+  "demo_accounts": [
+    {
+      "role": "customer",
+      "email": "customer@nexora.com",
+      "password": "NexoraUser@123"
+    },
+    {
+      "role": "provider",
+      "email": "provider@nexora.com",
+      "password": "NexoraPro@123"
+    },
+    {
+      "role": "admin",
+      "email": "admin@nexora.com",
+      "password": "NexoraAdmin@123"
+    }
+  ],
+  "sample_tracking_id": "NXD-DEMO2026",
+  "sample_coupons": ["NEXORA15", "HOME20", "GLOW10", "FIRST50"]
+}

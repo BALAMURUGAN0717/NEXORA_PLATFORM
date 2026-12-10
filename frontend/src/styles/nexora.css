@@ -1,0 +1,735 @@
+:root {
+  --nx-navy: #14243A;
+  --nx-navy-light: #1E3454;
+  --nx-navy-deep: #0D1827;
+  --nx-orange: #FF8A32;
+  --nx-orange-hover: #E8741C;
+  --nx-bg: #FFFFFF;
+  --nx-bg-secondary: #F7F8FA;
+  --nx-surface: #FFFFFF;
+  --nx-text: #1F2937;
+  --nx-text-muted: #5E6A7C;
+  --nx-border: #E2E8F0;
+  --nx-shadow-sm: 0 2px 10px rgba(20, 36, 58, 0.05);
+  --nx-shadow-md: 0 12px 30px rgba(20, 36, 58, 0.09);
+  --nx-radius: 14px;
+  --nx-radius-sm: 10px;
+}
+
+[data-theme='dark'] {
+  --nx-bg: #0D1724;
+  --nx-bg-secondary: #132033;
+  --nx-surface: #1A2A40;
+  --nx-text: #EDF2F7;
+  --nx-text-muted: #A3B3C6;
+  --nx-border: #2B405E;
+  --nx-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --nx-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.nx-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--nx-text);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--nx-navy);
+}
+
+[data-theme='dark'] a {
+  color: #93C5FD;
+}
+
+.nx-surface {
+  background-color: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.nx-section-muted {
+  background-color: var(--nx-bg-secondary);
+}
+
+.nx-navbar {
+  background-color: var(--nx-surface);
+  border-bottom: 1px solid var(--nx-border);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  backdrop-filter: blur(10px);
+}
+
+.nx-navbar-collapse {
+  transition: height 0.25s ease, opacity 0.2s ease;
+}
+
+.nx-btn-primary {
+  background-color: var(--nx-navy);
+  color: #FFFFFF !important;
+  border: 1px solid var(--nx-navy);
+  border-radius: var(--nx-radius-sm);
+  font-weight: 600;
+  padding: 0.6rem 1.25rem;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.nx-btn-primary:hover {
+  background-color: var(--nx-navy-light);
+  border-color: var(--nx-navy-light);
+}
+
+.nx-btn-accent {
+  background-color: var(--nx-orange);
+  color: #FFFFFF !important;
+  border: 1px solid var(--nx-orange);
+  border-radius: var(--nx-radius-sm);
+  font-weight: 600;
+  padding: 0.6rem 1.25rem;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.nx-btn-accent:hover {
+  background-color: var(--nx-orange-hover);
+  border-color: var(--nx-orange-hover);
+  box-shadow: 0 8px 20px rgba(255, 138, 50, 0.28);
+}
+
+.nx-btn-outline {
+  background-color: transparent;
+  color: var(--nx-text);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-sm);
+  font-weight: 600;
+  padding: 0.55rem 1.15rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.nx-btn-outline:hover {
+  border-color: var(--nx-navy);
+  background-color: var(--nx-bg-secondary);
+}
+
+/* =====================================================
+   PHASE 2: PREMIUM 3D INTRODUCTION HERO & GLASSMORPHISM
+   ===================================================== */
+.nx-intro-wrapper {
+  background:
+    radial-gradient(650px circle at 82% 20%, rgba(255, 138, 50, 0.13), transparent 60%),
+    radial-gradient(520px circle at 14% 84%, rgba(56, 189, 248, 0.08), transparent 60%),
+    linear-gradient(140deg, #0B1523 0%, #14243A 54%, #192E4A 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(0.85rem, 2.5vh, 1.75rem);
+  padding-bottom: 2.25rem;
+}
+
+.nx-intro-wrapper h1,
+.nx-intro-wrapper h2,
+.nx-intro-wrapper h3,
+.nx-intro-wrapper h4,
+.nx-intro-wrapper h5,
+.nx-intro-wrapper h6 {
+  color: #FFFFFF;
+}
+
+.nx-intro-grid-bg {
+  position: absolute;
+  inset: -48px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  animation: nxGridDrift 28s linear infinite;
+  pointer-events: none;
+}
+
+.nx-glow-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 50, 0.22), transparent 72%);
+  filter: blur(36px);
+  animation: nxPulseGlow 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nx-intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nx-particle-icon {
+  position: absolute;
+  color: rgba(255, 138, 50, 0.14);
+  font-size: 1.5rem;
+  animation: nxParticleFloat 10s ease-in-out infinite;
+}
+
+.nx-intro-headline {
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.nx-intro-lead {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: rgba(232, 239, 248, 0.84);
+  max-width: 530px;
+}
+
+.nx-intro-tagline {
+  background: rgba(255, 138, 50, 0.13);
+  color: #FFB070;
+  border: 1px solid rgba(255, 138, 50, 0.34);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nx-intro-cta-primary {
+  background: linear-gradient(135deg, #FF9642 0%, #FF8A32 100%);
+  color: #FFFFFF !important;
+  border: 1px solid #FF8A32;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 0.72rem 1.55rem;
+  min-height: 48px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 24px rgba(255, 138, 50, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.nx-intro-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 138, 50, 0.36);
+  filter: brightness(1.04);
+}
+
+.nx-intro-cta-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 0.72rem 1.5rem;
+  min-height: 48px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nx-intro-cta-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 138, 50, 0.75);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.nx-logo-animate {
+  animation: nxLogoPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =====================================================
+   3D CHARACTER HERO STAGE & FLOATING ORBIT BADGES
+   ===================================================== */
+.nx-character-stage {
+  position: relative;
+  width: 100%;
+  min-height: 455px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.nx-character-aura {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 50, 0.22) 0%, rgba(56, 189, 248, 0.08) 55%, transparent 75%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nx-r3f-canvas-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 445px;
+  cursor: pointer;
+}
+
+.nx-3d-fallback {
+  position: relative;
+  z-index: 2;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-orbit-badges {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nx-orbit-pill {
+  pointer-events: auto;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 29, 48, 0.84);
+  border: 1px solid rgba(255, 138, 50, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(5, 12, 22, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  animation: nxOrbitFloat 5.5s ease-in-out infinite;
+}
+
+.nx-orbit-pill:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #FF8A32;
+  box-shadow: 0 12px 28px rgba(255, 138, 50, 0.24);
+}
+
+.nx-orbit-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 138, 50, 0.18);
+  color: #FF8A32;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.nx-orbit-pos-1 { top: 8%; left: 4%; }
+.nx-orbit-pos-2 { top: 13%; right: 3%; }
+.nx-orbit-pos-3 { top: 48%; left: 0%; }
+.nx-orbit-pos-4 { top: 52%; right: 0%; }
+.nx-orbit-pos-5 { bottom: 8%; left: 6%; }
+
+@keyframes nxOrbitFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes nxGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(48px, 48px, 0); }
+}
+
+@keyframes nxParticleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes nxPulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+
+@keyframes nxLogoPop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nx-fade-up {
+  animation: nxLogoPop 0.6s ease-out both;
+}
+
+/* =====================================================
+   HOME HERO, CARDS & TIMELINE
+   ===================================================== */
+.nx-hero {
+  background-color: var(--nx-navy);
+  color: #FFFFFF;
+  padding: 4rem 0 3.75rem;
+}
+
+.nx-hero h1,
+.nx-hero p {
+  color: #FFFFFF;
+}
+
+.nx-hero-search {
+  background-color: var(--nx-surface);
+  color: var(--nx-text);
+  border-radius: var(--nx-radius);
+  padding: 0.75rem;
+  box-shadow: var(--nx-shadow-md);
+}
+
+.nx-card {
+  background-color: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: var(--nx-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.nx-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--nx-shadow-md);
+  border-color: rgba(255, 138, 50, 0.5);
+}
+
+.nx-card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.nx-badge-accent {
+  background-color: rgba(255, 138, 50, 0.14);
+  color: #D9600E;
+  font-weight: 600;
+  font-size: 0.76rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+[data-theme='dark'] .nx-badge-accent {
+  color: #FFAA66;
+}
+
+.nx-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.nx-status-pending { background: #FEF3C7; color: #92400E; }
+.nx-status-confirmed, .nx-status-accepted, .nx-status-approved, .nx-status-paid, .nx-status-delivered {
+  background: #DCFCE7; color: #166534;
+}
+.nx-status-in_progress, .nx-status-in_transit, .nx-status-reached_destination_hub, .nx-status-out_for_delivery, .nx-status-under_review, .nx-status-pickup_scheduled, .nx-status-picked_up {
+  background: #DBEAFE; color: #1E40AF;
+}
+.nx-status-completed, .nx-status-resolved, .nx-status-shipment_created {
+  background: #E0E7FF; color: #3730A3;
+}
+.nx-status-cancelled, .nx-status-rejected, .nx-status-failed, .nx-status-suspended {
+  background: #FEE2E2; color: #991B1B;
+}
+
+.nx-footer {
+  background-color: var(--nx-navy);
+  color: #E2E8F0;
+}
+
+.nx-footer a {
+  color: #CBD5E1;
+  text-decoration: none;
+}
+
+.nx-footer a:hover {
+  color: var(--nx-orange);
+}
+
+/* Dashboard Layout */
+.nx-dashboard-shell {
+  display: flex;
+  min-height: calc(100vh - 68px);
+  background-color: var(--nx-bg-secondary);
+}
+
+.nx-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: var(--nx-surface);
+  border-right: 1px solid var(--nx-border);
+  padding: 1.25rem 0.85rem;
+}
+
+.nx-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--nx-text-muted);
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--nx-radius-sm);
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.nx-sidebar-link:hover {
+  background-color: var(--nx-bg-secondary);
+  color: var(--nx-text);
+}
+
+.nx-sidebar-link.active {
+  background-color: var(--nx-navy);
+  color: #FFFFFF;
+}
+
+.nx-dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.nx-stat-card {
+  background-color: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  padding: 1.15rem;
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.nx-timeline {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--nx-border);
+}
+
+.nx-timeline-item {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+.nx-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.9rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--nx-orange);
+  border: 2px solid var(--nx-surface);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--nx-surface);
+  color: var(--nx-text);
+  border-color: var(--nx-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--nx-surface);
+  color: var(--nx-text);
+  border-color: var(--nx-orange);
+  box-shadow: 0 0 0 0.2rem rgba(255, 138, 50, 0.2);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--nx-text);
+  --bs-table-border-color: var(--nx-border);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* =====================================================
+   PHASE 18: RESPONSIVE BREAKPOINTS (320px -> 1920px+)
+   ===================================================== */
+@media (min-width: 1441px) {
+  .container {
+    max-width: 1360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nx-character-stage {
+    min-height: 425px;
+  }
+  .nx-r3f-canvas-wrap {
+    height: 415px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nx-sidebar {
+    display: none;
+  }
+  .nx-dashboard-main {
+    padding: 1rem;
+  }
+  .nx-hero {
+    padding: 2.75rem 0 2.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .nx-intro-wrapper {
+    min-height: auto;
+    padding: 1.25rem 0 2.25rem;
+  }
+  .nx-character-stage {
+    min-height: auto;
+  }
+  .nx-r3f-canvas-wrap {
+    height: 340px;
+  }
+  .nx-orbit-badges {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    pointer-events: auto;
+  }
+  .nx-orbit-pill {
+    position: static;
+    animation: none;
+  }
+  .nx-glow-orb {
+    width: 200px;
+    height: 200px;
+  }
+  .nx-card-img {
+    height: 170px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .nx-intro-cta-primary,
+  .nx-intro-cta-secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nx-btn-primary,
+  .nx-btn-accent {
+    width: 100%;
+  }
+  .nx-3d-hub {
+    padding: 1.1rem;
+  }
+  .nx-float-chip {
+    padding: 0.6rem 0.78rem;
+  }
+  .nx-stat-card {
+    padding: 0.9rem;
+  }
+  .nx-dashboard-main {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .nx-intro-tagline {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+  h1, .display-5, .display-6, .nx-intro-headline {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
