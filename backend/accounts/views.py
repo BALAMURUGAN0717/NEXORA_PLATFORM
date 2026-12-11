@@ -41,6 +41,7 @@ class CsrfTokenView(APIView):
 
 
 class CustomerRegisterView(APIView):
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     @transaction.atomic
@@ -60,6 +61,7 @@ class CustomerRegisterView(APIView):
 
 
 class ProviderRegisterView(APIView):
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     @transaction.atomic
@@ -79,6 +81,7 @@ class ProviderRegisterView(APIView):
 
 
 class LoginView(APIView):
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -144,6 +147,7 @@ class ChangePasswordView(APIView):
 
 
 class ForgotPasswordView(APIView):
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -171,6 +175,7 @@ class ForgotPasswordView(APIView):
 
 
 class ResetPasswordView(APIView):
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     def post(self, request):

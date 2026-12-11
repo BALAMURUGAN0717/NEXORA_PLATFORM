@@ -25,7 +25,11 @@ export function formatTime(timeStr) {
 }
 
 export function extractErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
+  const status = err?.response?.status;
   const data = err?.response?.data;
+  if (status === 405 && (typeof data !== 'object' || !data?.detail)) {
+    return 'API returned 405 Method Not Allowed. Ensure VITE_API_BASE_URL in Vercel points to your live Render backend URL (ending in /api) and redeploy.';
+  }
   if (!data) return err?.message || fallback;
   if (typeof data.detail === 'string') return data.detail;
   if (typeof data.message === 'string') return data.message;
